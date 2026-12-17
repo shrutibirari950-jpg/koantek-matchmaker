@@ -1,0 +1,19 @@
+# Databricks App manifest — Skill & Knowledge Matchmaker
+# Docs: https://docs.databricks.com/en/dev-tools/databricks-apps/index.html
+
+command:
+  - bash
+  - -lc
+  - |
+      set -euo pipefail
+      cd backend
+      pip install -r requirements.txt
+      exec uvicorn main:app --host 0.0.0.0 --port ${DATABRICKS_APP_PORT:-8000}
+
+env:
+  - name: DATABASE_URL
+    valueFrom: database
+  - name: STATIC_FILES_DIR
+    value: "../frontend/dist"
+  - name: CORS_ORIGINS
+    value: "*"

@@ -1,0 +1,38 @@
+# Databricks Asset Bundle (DAB) — deploy from repo root:
+#   databricks bundle validate
+#   databricks bundle deploy -t dev
+#   databricks bundle run skill_matchmaker_app -t dev
+
+bundle:
+  name: koantek-skill-matchmaker
+
+variables:
+  app_name:
+    description: Databricks App display name
+    default: skill-knowledge-matchmaker
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://YOUR_WORKSPACE.cloud.databricks.com
+
+  prod:
+    mode: production
+    workspace:
+      host: https://YOUR_WORKSPACE.cloud.databricks.com
+
+resources:
+  apps:
+    skill_matchmaker_app:
+      name: ${var.app_name}
+      description: Internal consultant skill matching application (Koantek FDE assignment)
+      source_code_path: .
+      # Bind Lakebase (managed PostgreSQL) credentials in the workspace UI or here after creation:
+      # resources:
+      #   - name: database
+      #     database:
+      #       instance_name: YOUR_LAKEBASE_INSTANCE
+      #       database_name: matchmaker
+      #       permission: CAN_CONNECT_AND_CREATE

@@ -1,0 +1,16 @@
+# Local PostgreSQL for development (production uses Databricks Lakebase)
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: koantek-matchmaker-db
+    environment:
+      POSTGRES_USER: matchmaker
+      POSTGRES_PASSWORD: matchmaker
+      POSTGRES_DB: matchmaker
+    ports:
+      - "5432:5432"
+    volumes:
+      - matchmaker_pg_data:/var/lib/postgresql/data
+
+volumes:
+  matchmaker_pg_data:
